@@ -37,6 +37,13 @@ class AnatomyController extends ChangeNotifier {
     notifyListeners();
   }
 
+  (double scaleX,double scaleY) computeScale(Size screenSize) {
+    if (_canvasSize == null) return (1.0,1.0);
+    final scaleX = screenSize.width / _canvasSize!.width ;
+    final scaleY = screenSize.height / _canvasSize!.height;
+    return (scaleX.clamp(0.5, 1.8),scaleY.clamp(0.5, 1.5));
+  }
+
   BodyPartViewmodel _toViewModel(BodyPart part) {
     const Map<String, Map<String, String>> bodyPartNames = {
       'head': {'fa': 'سر', 'en': 'Head'},

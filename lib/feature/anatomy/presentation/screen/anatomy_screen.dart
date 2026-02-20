@@ -140,9 +140,12 @@ class _AnatomyScreenState extends State<AnatomyScreen> {
                         if (controller.isLoading) {
                           return CircularProgressIndicator();
                         }
+                        final (scaleX, scaleY) = controller.computeScale(
+                          MediaQuery.sizeOf(context),
+                        );
                         return Transform.scale(
-                          scaleX: 1.5,
-                          scaleY: 1.5,
+                          scaleX: scaleX,
+                          scaleY: scaleY,
                           child: InteractiveViewer(
                             transformationController: transformationController,
                             minScale: _minScale,
