@@ -26,7 +26,6 @@ class _AnatomyScreenState extends State<AnatomyScreen> {
   static const double _zoomStep = 0.5;
 
   void _onTransformChanged() {
-    print('_onTransformChanged');
     _currentScale.value = transformationController.value.getMaxScaleOnAxis();
   }
 
@@ -61,30 +60,6 @@ class _AnatomyScreenState extends State<AnatomyScreen> {
     _currentScale.value = next;
   }
 
-  // void _zoomIn() {
-  //   final next = (_currentScale.value + _zoomStep).clamp(_minScale, _maxScale);
-  //   // Clone current matrix and update only scale, preserving translation
-  //   final matrix = transformationController.value.clone();
-  //   final factor = next / matrix.getMaxScaleOnAxis();
-  //   matrix.scaleByDouble(factor, factor, 1, 1);
-  //   transformationController.value = matrix;
-  // }
-
-  // void _zoomOut() {
-  //   final next = (_currentScale.value - _zoomStep).clamp(_minScale, _maxScale);
-  //   print(transformationController.value);
-  //   print(_currentScale.value);
-  //   print(next);
-  //   // Clone current matrix and update only scale, preserving translation
-  //   var matrix = transformationController.value.clone();
-  //   final factor = next / matrix.getMaxScaleOnAxis();
-  //   print(factor);
-  //   matrix = matrix.scaledByDouble(factor, factor, 1, 1);
-  //   print(matrix);
-  //   transformationController.value = matrix;
-  //   print(transformationController.value.getMaxScaleOnAxis());
-  //   print(_currentScale.value);
-  // }
 
   @override
   void initState() {

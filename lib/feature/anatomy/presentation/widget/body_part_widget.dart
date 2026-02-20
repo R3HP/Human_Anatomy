@@ -48,7 +48,6 @@ class TestSingleSvgPainter extends CustomPainter {
 
   @override
   bool? hitTest(Offset position) {
-    print('hitTest called with position: $position');
     final contains = path.contains(position);
     return contains;
   }
@@ -73,9 +72,6 @@ class TestSingleSvgPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant TestSingleSvgPainter oldDelegate) {
-    print(
-      'shouldRepaint called: old isHit=${oldDelegate.isSelected}, new isHit=$isSelected',
-    );
     return oldDelegate.isSelected != isSelected;
   }
 }

@@ -1,50 +1,5 @@
 import 'package:flutter/material.dart';
 
-// class ZoomControlls extends StatelessWidget {
-//   const ZoomControlls({
-//     super.key,
-//     required this.controller,
-//     required this.zoomInCallback,
-//     required this.zoomOutCallback,
-//   });
-
-//   final TransformationController controller;
-
-//   final VoidCallback zoomInCallback;
-//   final VoidCallback zoomOutCallback;
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return SizedBox(
-//       width: 55,
-//       child: Column(
-//         mainAxisSize: MainAxisSize.min,
-//         children: [
-//           Align(
-//             alignment: AlignmentDirectional.centerEnd,
-//             child: FloatingActionButton.small(
-//               heroTag: 'zoom_in',
-//               onPressed: zoomInCallback,
-//               tooltip: 'Zoom in',
-//               child: const Icon(Icons.zoom_in),
-//             ),
-//           ),
-//           const SizedBox(height: 8),
-//           Align(
-//             alignment: AlignmentDirectional.centerStart,
-//             child: FloatingActionButton.small(
-//               heroTag: 'zoom_in',
-//               onPressed: zoomOutCallback,
-//               tooltip: 'Zoom in',
-//               child: const Icon(Icons.zoom_out),
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
 class ZoomControls extends StatelessWidget {
   const ZoomControls({
     super.key,
