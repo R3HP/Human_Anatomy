@@ -24,6 +24,9 @@ class PathRecorder extends PathProxy {
     commands.add('moveTo($x, $y)');
   }
 
+  void addOval(double centerX, double centerY,double width, double height) {
+    commands.add('addOval($centerX,$centerY,$width,$height)');
+  }
 
   
 
@@ -39,6 +42,9 @@ class PathRecorder extends PathProxy {
       } else if (command.startsWith('cubicTo')) {
         final args = command.substring(8, command.length - 1).split(',').map((e) => double.parse(e.trim())).toList();
         p.cubicTo(args[0], args[1], args[2], args[3], args[4], args[5]);
+      } else if (command.startsWith('addOval')) {
+        final args = command.substring(8, command.length - 1).split(',').map((e) => double.parse(e.trim())).toList();
+        p.addOval(Rect.fromCenter(center: Offset(args[0], args[1]), width: args[2], height: args[3]));
       } else if (command == 'close()') {
         p.close();
       }
