@@ -8,13 +8,14 @@ class AnatomyController extends ChangeNotifier {
 
   List<BodyPartViewmodel> _bodyParts = [];
   BodyPartViewmodel? _selectedPart;
+  Size? _canvasSize;
   bool _isLoading = false;
 
   AnatomyController({required this.anatomyRepository});
 
   List<BodyPartViewmodel> get bodyParts => _bodyParts;
   BodyPartViewmodel? get selectedPart => _selectedPart;
-  
+  Size? get canvasSize => _canvasSize;
   bool get isLoading => _isLoading;
 
   void selectPart(BodyPartViewmodel? part) {
@@ -26,7 +27,8 @@ class AnatomyController extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-  
+    final canvas = await anatomyRepository.getAnatomyCanvas();
+    _canvasSize = Size(canvas.width, canvas.height);
 
     final parts = await anatomyRepository.getBodyParts();
     _bodyParts = parts.map(_toViewModel).toList();
