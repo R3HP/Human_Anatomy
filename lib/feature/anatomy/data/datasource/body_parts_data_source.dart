@@ -17,6 +17,7 @@ class SvgBodyPartsDataSource implements BodyPartsDataSource {
 
     final document = XmlDocument.parse(svgData);
     final paths = document.findAllElements('path');
+    final elipses = document.findAllElements('ellipse');
 
     List<BodyPart> parts = [];
 
@@ -28,6 +29,26 @@ class SvgBodyPartsDataSource implements BodyPartsDataSource {
         parser.writeSvgPathDataToPath(d, path);
         parts.add(
           BodyPart(name: svgPathElement.getAttribute('id') ?? '', path: path),
+        );
+      }
+    }
+
+    for (var i = 0; i < elipses.length; i++) {
+      final svgPathElement = elipses.elementAt(i);
+      final cx = svgPathElement.getAttribute('cx');
+      final cy = svgPathElement.getAttribute('cy');
+      final rx = svgPathElement.getAttribute('rx');
+      final ry = svgPathElement.getAttribute('ry');
+      if (cx != null && cy != null && rx != null && ry != null) {
+        final path = PathRecorder();
+        path.addOval(
+          double.tryParse(cx) ?? 0,
+          double.tryParse(cy) ?? 0,
+          double.tryParse(rx) ?? 0,
+          double.tryParse(ry) ?? 0,
+        );
+        parts.add(
+          BodyPart(path: path, name: svgPathElement.getAttribute('id') ?? ''),
         );
       }
     }
