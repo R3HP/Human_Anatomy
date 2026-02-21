@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 class AnatomyHeader extends StatelessWidget implements PreferredSizeWidget {
   const AnatomyHeader({
     super.key,
+    required this.action
   });
+
+  final Widget action;
 
   @override
   Widget build(BuildContext context) {
@@ -52,12 +55,7 @@ class AnatomyHeader extends StatelessWidget implements PreferredSizeWidget {
                 ],
               ),
             ),
-            // Reset zoom button
-            IconButton(
-              onPressed: () {},
-              icon: const Icon(Icons.zoom_out_map, color: Colors.white70),
-              tooltip: 'Reset zoom',
-            ),
+            action,
           ],
         ),
       ),

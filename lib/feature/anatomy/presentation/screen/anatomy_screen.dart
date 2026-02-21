@@ -88,7 +88,16 @@ class _AnatomyScreenState extends State<AnatomyScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: AnatomyHeader(),
+        appBar: AnatomyHeader(
+          action: // Reset zoom button
+            IconButton(
+              onPressed: () {
+                transformationController.value = Matrix4.identity();
+              },
+              icon: const Icon(Icons.restore, color: Colors.white70),
+              tooltip: 'Reset zoom',
+            ),
+        ),
         floatingActionButton: ZoomControls(
           currentScale: _currentScale,
           minScale: _minScale,
@@ -144,11 +153,6 @@ class _AnatomyScreenState extends State<AnatomyScreen> {
                       },
                     ),
                   ),
-                ),
-                ValueListenableBuilder(
-                  valueListenable: _currentScale,
-                  builder: (context, value, child) =>
-                      Text('current scale : $value'),
                 ),
                 // ── Bottom hint ──────────────────────────────────────────────────
                 Container(
